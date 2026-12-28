@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { MapPin, Calendar } from "lucide-react";
 import { parseTechStack } from "@/lib/utils";
+import ExperiencePoints from "./ExperiencePoints";
 import type { Experience } from "@/types";
 
 interface ExperienceCardProps {
@@ -64,17 +65,15 @@ export default function ExperienceCard({
               </div>
             </div>
 
-            <p className="text-text-muted text-sm leading-relaxed mb-5">
-              {experience.description}
-            </p>
-
             {skills.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 mb-5">
                 {skills.map((skill) => (
                   <span key={skill} className="badge-accent text-xs">{skill}</span>
                 ))}
               </div>
             )}
+
+            <ExperiencePoints description={experience.description} limit={4} />
           </div>
         </div>
       </div>

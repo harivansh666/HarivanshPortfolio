@@ -141,9 +141,10 @@ export default function ExperienceForm({ experience }: ExperienceFormProps) {
           <textarea
             {...register("description")}
             className="input resize-none"
-            rows={4}
+            rows={10}
             placeholder="Describe your responsibilities and achievements"
           />
+          <p className="text-text-subtle text-xs mt-1">One point per line. Put **stars** around words to make them bold. The first 4 points show before &quot;Show all&quot;.</p>
           {errors.description && (
             <p className="text-danger text-xs mt-1">{errors.description.message}</p>
           )}

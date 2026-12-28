@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { parseTechStack } from "@/lib/utils";
 import { Download, Github, Linkedin, Mail, MapPin, Globe } from "lucide-react";
 import type { Metadata } from "next";
+import ExperiencePoints from "@/components/ui/ExperiencePoints";
 import ResumePrintButton from "@/components/ui/ResumePrintButton";
 
 export const metadata: Metadata = {
@@ -121,9 +122,9 @@ export default async function ResumePage() {
                         {exp.location && <div>{exp.location}</div>}
                       </div>
                     </div>
-                    <p className="text-sm leading-relaxed mt-1 mb-2" style={{ color: "var(--color-text-muted)" }}>
-                      {exp.description}
-                    </p>
+                    <div className="mt-2 mb-3">
+                      <ExperiencePoints description={exp.description} />
+                    </div>
                     {expSkills.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {expSkills.map((s) => (
